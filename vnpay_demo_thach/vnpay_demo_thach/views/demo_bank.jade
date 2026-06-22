@@ -1,0 +1,62 @@
+extends layout
+
+block content
+  div.row(style='margin-top: 30px;')
+    div.col-md-8.col-md-offset-2
+      div.panel.panel-default(style='border: 2px solid #1a73e8;')
+        div.panel-heading(style='background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%); color: white;')
+          h3.panel-title(style='margin: 0;')
+            | 🏦 Chọn tài khoản thanh toán
+        div.panel-body(style='padding: 30px;')
+          div.row
+            div.col-md-12
+              h4(style='color: #333; margin-bottom: 20px;') Thông tin giao dịch
+              table.table.table-bordered
+                tr
+                  td(style='font-weight: bold;') Mã đơn hàng:
+                  td=orderId
+                tr
+                  td(style='font-weight: bold;') Số tiền:
+                  td(style='color: #d32f2f; font-weight: bold; font-size: 18px;')
+                    | #{parseInt(amount).toLocaleString('vi-VN')} VND
+
+          hr
+
+          div.row
+            div.col-md-12
+              if bankName
+                div.alert.alert-success(style='margin-bottom: 20px;')
+                  strong Ngân hàng đã chọn: 
+                  =bankName
+              h4(style='color: #333; margin-bottom: 20px;') Chọn tài khoản
+              form(action='/demo/select_bank', method='POST')
+                input(type='hidden', name='orderId', value=orderId)
+                input(type='hidden', name='returnUrl', value=returnUrl)
+                
+                div.list-group
+                  each account in accounts
+                    label.list-group-item(style='cursor: pointer; padding: 15px;')
+                      input(type='radio', name='accountNumber', value=account.accountNumber, required, style='margin-right: 10px;')
+                      div
+                        strong(style='font-size: 16px;') #{account.bankName}
+                        br
+                        span.text-muted Số tài khoản: 
+                        code #{account.accountNumber}
+                        br
+                        span.text-muted Chủ tài khoản: 
+                        strong #{account.accountName}
+                        br
+                        span.text-success Số dư: 
+                        strong #{account.balance.toLocaleString('vi-VN')} VND
+                
+                if accounts.length === 0
+                  div.alert.alert-warning
+                    | Không có tài khoản nào khả dụng cho phương thức này.
+
+                button.btn.btn-primary.btn-block(type='submit', style='margin-top: 20px; padding: 12px;', disabled=accounts.length === 0)
+                  | Xác nhận và tiếp tục
+
+          div.alert.alert-info(style='margin-top: 20px;')
+            strong Demo Mode: 
+            | Đây là tài khoản demo. Số dư sẽ được trừ khi thanh toán thành công.
+

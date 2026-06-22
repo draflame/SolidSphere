@@ -1,0 +1,111 @@
+extends layout
+
+block content
+  div(style='background: white; min-height: 100vh;')
+    // Header
+    div(style='background: white; border-bottom: 1px solid #e0e0e0; padding: 15px 0;')
+      div.container(style='max-width: 1200px; margin: 0 auto; padding: 0 20px;')
+        div.row(style='align-items: center;')
+          div.col-md-6
+            a(href='javascript:history.back()', style='color: #666; text-decoration: none;')
+              | ← Quay lại
+            div(style='margin-top: 10px;')
+              div(style='display: inline-block; margin-right: 20px;')
+                span(style='color: #d32f2f; font-weight: bold; font-size: 18px;') CỔNG THANH TOÁN
+                br
+                span(style='color: #1a73e8; font-weight: bold; font-size: 18px;') VNPAYQR
+          div.col-md-6(style='text-align: right;')
+            div(style='display: inline-block; margin-left: 20px;')
+              select(style='padding: 5px 10px; border: 1px solid #ddd; border-radius: 4px;')
+                option(value='vn') 🇻🇳 VN
+                option(value='en') 🇬🇧 En
+            div(style='margin-top: 10px; text-align: right;')
+              span(style='color: #666; font-size: 14px;') Giao dịch hết hạn sau 
+              span#timer(style='color: #d32f2f; font-weight: bold; font-size: 16px;') 15 : 00
+
+    // Main Content
+    div.container(style='max-width: 1200px; margin: 40px auto; padding: 0 20px;')
+      div.row
+        // Left Panel - Order Info
+        div.col-md-5
+          div(style='background: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px;')
+            h4(style='margin-bottom: 20px; color: #333; font-weight: bold;') Thông tin đơn hàng (Test)
+            table(style='width: 100%;')
+              tr(style='border-bottom: 1px solid #f0f0f0;')
+                td(style='padding: 12px 0; color: #666;') Số tiền thanh toán:
+                td(style='padding: 12px 0; text-align: right; font-weight: bold; color: #333;') #{parseInt(amount).toLocaleString('vi-VN')} VND
+              tr(style='border-bottom: 1px solid #f0f0f0;')
+                td(style='padding: 12px 0; color: #666;') Giá trị đơn hàng:
+                td(style='padding: 12px 0; text-align: right; font-weight: bold; color: #333;') #{parseInt(amount).toLocaleString('vi-VN')} VND
+              tr(style='border-bottom: 1px solid #f0f0f0;')
+                td(style='padding: 12px 0; color: #666;') Phí giao dịch:
+                td(style='padding: 12px 0; text-align: right; font-weight: bold; color: #333;') 0 VND
+              tr(style='border-bottom: 1px solid #f0f0f0;')
+                td(style='padding: 12px 0; color: #666;') Mã đơn hàng:
+                td(style='padding: 12px 0; text-align: right; font-weight: bold; color: #333;')=orderId
+              tr
+                td(style='padding: 12px 0; color: #666;') Nhà cung cấp:
+                td(style='padding: 12px 0; text-align: right; font-weight: bold; color: #333;') MC CTT VNPAY
+
+        // Right Panel - Payment Form
+        div.col-md-7
+          div(style='background: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 25px;')
+            h4(style='margin-bottom: 20px; color: #333; font-weight: bold;') Thanh toán qua Ngân hàng #{bankName || 'Vietcombank'}
+            
+            // Tabs
+            div(style='border-bottom: 2px solid #e0e0e0; margin-bottom: 20px;')
+              span.tab(style='display: inline-block; padding: 10px 20px; border-bottom: 2px solid #1a73e8; color: #1a73e8; font-weight: bold; cursor: pointer;') Thẻ nội địa
+              span.tab(style='display: inline-block; padding: 10px 20px; color: #666; cursor: pointer;') Internet Banking
+
+            // Payment Form
+            form(action='/demo/select_bank', method='POST')
+              input(type='hidden', name='orderId', value=orderId)
+              input(type='hidden', name='returnUrl', value=returnUrl)
+              
+              div.form-group
+                label(style='font-weight: bold; margin-bottom: 8px; display: block;') Số thẻ
+                div(style='position: relative;')
+                  input.form-control(type='text', name='cardNumber', placeholder='Nhập số thẻ (Demo: 9704198526191432198)', value=(prefillCardNumber || ''), required, style='padding: 12px 50px 12px 15px; border: 1px solid #ddd; border-radius: 4px; width: 100%;')
+                  span(style='position: absolute; right: 15px; top: 50%; transform: translateY(-50%); font-size: 20px;') 🏦
+                small(style='color: #666; font-size: 12px; margin-top: 5px; display: block;') 
+                  | 💡 Demo: Dùng thẻ test từ VNPay Sandbox. Xem danh sách trong DEMO_ACCOUNTS.md
+
+              div.form-group
+                label(style='font-weight: bold; margin-bottom: 8px; display: block;') Tên chủ thẻ
+                input.form-control(type='text', name='cardName', placeholder='Nhập tên chủ thẻ (không dấu)', value=(prefillCardName || 'TONG PHAN KIM THACH'), required, style='padding: 12px 15px; border: 1px solid #ddd; border-radius: 4px; width: 100%;')
+
+              div.form-group
+                label(style='font-weight: bold; margin-bottom: 8px; display: block;')
+                  | Ngày phát hành
+                  span(style='margin-left: 5px; color: #1a73e8; cursor: pointer;') ℹ
+                input.form-control(type='text', name='expiryDate', placeholder='MM/YY (VD: 07/15)', value=(prefillExpiryDate || '07/15'), required, style='padding: 12px 15px; border: 1px solid #ddd; border-radius: 4px; width: 100%;')
+
+              div.form-group
+                label(style='font-weight: bold; margin-bottom: 8px; display: block;') Mã khuyến mại
+                div(style='display: flex;')
+                  input.form-control(type='text', name='promoCode', placeholder='Nhập mã khuyến mại', style='padding: 12px 15px; border: 1px solid #ddd; border-radius: 4px; flex: 1; margin-right: 10px;')
+                  button.btn.btn-default(type='button', style='padding: 12px 20px; background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; cursor: pointer;') Chọn hoặc nhập mã
+
+              div(style='margin-top: 25px; display: flex; gap: 15px;')
+                button.btn.btn-default(type='button', onclick='history.back()', style='flex: 1; padding: 12px; background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; cursor: pointer;') Hủy thanh toán
+                button.btn.btn-primary(type='submit', style='flex: 1; padding: 12px; background: #1a73e8; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;') Tiếp tục
+
+  script.
+    // Timer countdown
+    let minutes = 15;
+    let seconds = 0;
+    const timerEl = document.getElementById('timer');
+    setInterval(() => {
+      if (seconds === 0) {
+        if (minutes === 0) {
+          alert('Giao dịch đã hết hạn!');
+          return;
+        }
+        minutes--;
+        seconds = 59;
+      } else {
+        seconds--;
+      }
+      timerEl.textContent = `${minutes.toString().padStart(2, '0')} : ${seconds.toString().padStart(2, '0')}`;
+    }, 1000);
+

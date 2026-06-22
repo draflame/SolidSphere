@@ -1,0 +1,110 @@
+extends layout
+
+block content
+  div(style='background: #f5f5f5; min-height: 100vh;')
+    // Header
+    div(style='background: white; border-bottom: 1px solid #e0e0e0; padding: 15px 0;')
+      div.container(style='max-width: 1200px; margin: 0 auto; padding: 0 20px;')
+        div(style='display: flex; justify-content: space-between; align-items: center;')
+          div(style='display: flex; align-items: center; gap: 20px;')
+            a(href='javascript:history.back()', style='color: #666; text-decoration: none; font-size: 14px;')
+              | ← Quay lại
+            div(style='display: flex; flex-direction: column;')
+              span(style='color: #d32f2f; font-weight: bold; font-size: 19px; line-height: 1.1;') CỔNG THANH TOÁN
+              span(style='color: #1a73e8; font-weight: bold; font-size: 19px; line-height: 1.1;') VNPAYQR
+          div(style='display: flex; align-items: center; gap: 15px;')
+            div(style='position: relative;')
+              select(style='padding: 6px 28px 6px 8px; border: 1px solid #ddd; border-radius: 3px; font-size: 13px; background: white; appearance: none; -webkit-appearance: none; -moz-appearance: none; cursor: pointer;')
+                option(value='vn') VN
+                option(value='en', selected) En
+              div(style='position: absolute; right: 8px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #666; font-size: 10px;') ▼
+            div
+              span(style='color: #1a73e8; font-weight: bold; font-size: 19px;') V
+              span(style='color: #d32f2f; font-weight: bold; font-size: 19px;') Ban
+
+    // Main Content
+    div.container(style='max-width: 900px; margin: 40px auto; padding: 0 20px;')
+      h3(style='text-align: center; margin-bottom: 35px; color: #333; font-size: 17px; font-weight: normal;') Chọn phương thức thanh toán (Test)
+
+      // Payment Methods
+      div(style='max-width: 750px; margin: 0 auto;')
+        // Method 1: VNPAYQR
+        label.payment-method(style='background: white; border: 1px solid #d0d0d0; border-radius: 8px; padding: 20px 25px; margin-bottom: 15px; cursor: pointer; transition: all 0.2s; display: block;', onclick="selectMethod('VNPAYQR')")
+          div(style='display: flex; align-items: center; gap: 15px;')
+            input(type='radio', name='bankCode', value='', style='width: 20px; height: 20px; cursor: pointer; flex-shrink: 0;', onclick="selectMethod('VNPAYQR')")
+            div(style='flex: 1; display: flex; justify-content: space-between; align-items: center;')
+              div(style='flex: 1;')
+                div(style='font-weight: 500; font-size: 15px; color: #333; line-height: 1.5;') App Ngân hàng và Ví điện tử (VNPAYQR)
+              div(style='flex-shrink: 0; margin-left: 20px;')
+                div(style='border: 2px solid #1a73e8; padding: 10px 14px; border-radius: 6px; display: inline-block; background: white; min-width: 100px; text-align: center;')
+                  img(src='/images/64x64-vnpay-qr.svg', alt='VNPAYQR', style='width: 36px; height: 36px; margin-bottom: 6px; display: block; margin-left: auto; margin-right: auto;')
+                  div(style='color: #1a73e8; font-weight: bold; font-size: 13px; line-height: 1.2;') VNPAY
+                  div(style='color: #666; font-size: 10px; margin-top: 3px; line-height: 1.2;') Scan to Pay
+
+        // Method 2: Domestic Card
+        label.payment-method(style='background: white; border: 1px solid #d0d0d0; border-radius: 8px; padding: 20px 25px; margin-bottom: 15px; cursor: pointer; transition: all 0.2s; display: block;', onclick="selectMethod('VNBANK')")
+          div(style='display: flex; align-items: center; gap: 15px;')
+            input(type='radio', name='bankCode', value='VNBANK', style='width: 20px; height: 20px; cursor: pointer; flex-shrink: 0;', onclick="selectMethod('VNBANK')")
+            div(style='flex: 1; display: flex; justify-content: space-between; align-items: center;')
+              div(style='flex: 1;')
+                div(style='font-weight: 500; font-size: 15px; color: #333; line-height: 1.5;') Thẻ nội địa và tài khoản ngân hàng
+              div(style='flex-shrink: 0; margin-left: 20px; display: flex; align-items: center; gap: 10px;')
+                img(src='/images/176x24-credit.svg', alt='Credit Cards', style='height: 18px;')
+                img(src='/images/64x64-bank.svg', alt='Bank', style='width: 42px; height: 42px;')
+
+        // Method 3: International Card
+        label.payment-method(style='background: white; border: 1px solid #d0d0d0; border-radius: 8px; padding: 20px 25px; margin-bottom: 15px; cursor: pointer; transition: all 0.2s; display: block;', onclick="selectMethod('INTCARD')")
+          div(style='display: flex; align-items: center; gap: 15px;')
+            input(type='radio', name='bankCode', value='INTCARD', style='width: 20px; height: 20px; cursor: pointer; flex-shrink: 0;', onclick="selectMethod('INTCARD')")
+            div(style='flex: 1; display: flex; justify-content: space-between; align-items: center;')
+              div(style='flex: 1;')
+                div(style='font-weight: 500; font-size: 15px; color: #333; line-height: 1.5; margin-bottom: 8px;') Thẻ thanh toán quốc tế
+                div(style='margin-top: 8px;')
+                  img(src='/images/176x24-credit.svg', alt='Credit Cards', style='height: 18px;')
+              div(style='flex-shrink: 0; margin-left: 20px;')
+                img(src='/images/64x64-atm.svg', alt='ATM', style='width: 42px; height: 42px;')
+
+        // Method 4: VNPAY App
+        label.payment-method(style='background: white; border: 1px solid #d0d0d0; border-radius: 8px; padding: 20px 25px; cursor: pointer; transition: all 0.2s; display: block;', onclick="selectMethod('VNPAYAPP')")
+          div(style='display: flex; align-items: center; gap: 15px;')
+            input(type='radio', name='bankCode', value='VNPAYAPP', style='width: 20px; height: 20px; cursor: pointer; flex-shrink: 0;', onclick="selectMethod('VNPAYAPP')")
+            div(style='flex: 1; display: flex; justify-content: space-between; align-items: center;')
+              div(style='flex: 1;')
+                div(style='font-weight: 500; font-size: 15px; color: #333; line-height: 1.5;') App VNPAY
+              div(style='flex-shrink: 0; margin-left: 20px;')
+                img(src='/images/64x64-vi-vnpay.svg', alt='VNPAY App', style='width: 42px; height: 42px;')
+
+  script.
+    const orderId = '#{orderId}';
+    const amount = '#{amount}';
+    const returnUrl = '#{returnUrl}';
+    
+    function selectMethod(method) {
+      const form = document.getElementById('paymentForm');
+      
+      if (method === 'VNPAYQR') {
+        form.querySelector('input[value=""]').checked = true;
+        form.action = '/demo/payment';
+        form.submit();
+      } else if (method === 'VNBANK' || method === 'INTCARD') {
+        // Navigate đến trang chọn ngân hàng
+        window.location.href = `/demo/select_bank?orderId=${orderId}&amount=${amount}&bankCode=${method}&returnUrl=${encodeURIComponent(returnUrl)}`;
+      } else if (method === 'VNPAYAPP') {
+        form.querySelector('input[value="VNPAYAPP"]').checked = true;
+        form.action = '/demo/payment';
+        form.submit();
+      }
+    }
+    
+    // Hover effects
+    document.querySelectorAll('.payment-method').forEach(el => {
+      el.addEventListener('mouseenter', function() {
+        this.style.borderColor = '#1a73e8';
+        this.style.boxShadow = '0 2px 8px rgba(26, 115, 232, 0.15)';
+      });
+      el.addEventListener('mouseleave', function() {
+        this.style.borderColor = '#d0d0d0';
+        this.style.boxShadow = 'none';
+      });
+    });
+    

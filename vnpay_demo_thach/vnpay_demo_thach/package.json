@@ -1,0 +1,29 @@
+{
+  "name": "vnpay-demo-thach",
+  "version": "1.0.0",
+  "description": "VNPay thanh toán VNPay ",
+  "private": true,
+  "scripts": {
+    "start": "node ./bin/www"
+  },
+  "dependencies": {
+    "body-parser": "~1.17.1",
+    "cookie-parser": "^1.4.4",
+    "express": "^4.17.1",
+    "firebase-admin": "^12.0.0",
+    "jade": "~1.11.0",
+    "moment": "^2.29.4",
+    "morgan": "~1.8.1",
+    "qs": "^6.7.0",
+    "serve-favicon": "^2.5.1"
+  },
+  "main": "app.js",
+  "keywords": [
+    "vnpay",
+    "demo",
+    "mock",
+    "payment"
+  ],
+  "author": "Thach",
+  "license": "ISC"
+}

@@ -1,0 +1,20 @@
+extends layout
+
+block content
+  div.row(style='margin-top: 50px;')
+    div.col-md-6.col-md-offset-3
+      div.panel.panel-danger
+        div.panel-heading
+          h3.panel-title=title
+        div.panel-body(style='text-align: center; padding: 40px;')
+          div(style='font-size: 64px; margin-bottom: 20px;') ❌
+          h4(style='color: #d32f2f; margin-bottom: 20px;')=message
+          if orderId
+            p.text-muted Mã đơn hàng: 
+              code=orderId
+          hr
+          a.btn.btn-primary(href='/demo', style='margin-top: 20px;')
+            | Về trang chủ
+          a.btn.btn-default(href='javascript:history.back()', style='margin-left: 10px;')
+            | Quay lại
+

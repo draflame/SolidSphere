@@ -1,0 +1,57 @@
+extends layout
+
+block content
+  div.container(style='max-width: 900px; margin: 40px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);')
+    div(style='border-bottom: 1px solid #e0e0e0; padding-bottom: 15px; margin-bottom: 30px;')
+      h2(style='margin: 0; color: #333;') VNPAY PAYMENT
+      div(style='margin-top: 10px;')
+        a(href='/demo', style='margin-right: 20px; color: #666; text-decoration: none;') Danh sách
+        a(href='/demo/create_payment_url', style='color: #1a73e8; text-decoration: none; font-weight: bold;') Tạo mới
+
+    h3(style='margin-bottom: 25px; color: #333;')=title
+
+    form#createOrder(action='/demo/create_payment_url', method='POST')
+      div.form-group
+        label(style='font-weight: bold; margin-bottom: 8px; display: block;') Loại hàng hóa
+        div(style='position: relative; width: 100%;')
+          select.form-control(name='orderType', style='padding: 12px 50px 12px 15px; border: 1px solid #ddd; border-radius: 4px; width: 100%; box-sizing: border-box; font-size: 15px; background: white; appearance: none; -webkit-appearance: none; -moz-appearance: none; color: #333; min-height: 44px;')
+            option(value='topup') Nạp tiền điện thoại
+            option(value='other') Khác
+          div(style='position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #666; font-size: 12px;') ▼
+
+      div.form-group
+        label(style='font-weight: bold; margin-bottom: 8px; display: block;') Số tiền
+        input.form-control#amount(name='amount', placeholder='Nhập số tiền', value=amount || '10000', required, type='number', min='1000', style='padding: 12px 15px; border: 1px solid #ddd; border-radius: 4px; width: 100%; box-sizing: border-box; font-size: 15px; min-height: 44px;')
+
+      div.form-group
+        label(style='font-weight: bold; margin-bottom: 8px; display: block;') Nội dung thanh toán
+        textarea.form-control(name='orderInfo', rows='3', style='padding: 12px 15px; border: 1px solid #ddd; border-radius: 4px; width: 100%; resize: vertical; box-sizing: border-box; font-size: 15px;')
+          | Thanh toan don hang thoi gian: 2025-11-28 08:34:46
+
+      div.form-group
+        label(style='font-weight: bold; margin-bottom: 8px; display: block;') Ngân hàng
+        div(style='position: relative; width: 100%;')
+          select.form-control(name='bankCode', style='padding: 12px 50px 12px 15px; border: 1px solid #ddd; border-radius: 4px; width: 100%; box-sizing: border-box; font-size: 15px; background: white; appearance: none; -webkit-appearance: none; -moz-appearance: none; color: #333; min-height: 44px;')
+            option(value='') Không chọn
+            option(value='VNBANK') Ngân hàng nội địa
+            option(value='INTCARD') Thẻ quốc tế
+          div(style='position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #666; font-size: 12px;') ▼
+
+      div.form-group
+        label(style='font-weight: bold; margin-bottom: 8px; display: block;') Ngôn ngữ
+        div(style='position: relative; width: 100%;')
+          select.form-control(name='language', style='padding: 12px 50px 12px 15px; border: 1px solid #ddd; border-radius: 4px; width: 100%; box-sizing: border-box; font-size: 15px; background: white; appearance: none; -webkit-appearance: none; -moz-appearance: none; color: #333; min-height: 44px;')
+            option(value='vn') Tiếng Việt
+            option(value='en') English
+          div(style='position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #666; font-size: 12px;') ▼
+
+      div.form-group
+        label(style='font-weight: bold; margin-bottom: 8px; display: block;') Email khách hàng (để nhận thông báo)
+        input.form-control(name='customerEmail', type='email', placeholder='Nhập email để nhận thông báo đơn hàng', value='thachjeager@gmail.com', style='padding: 12px 15px; border: 1px solid #ddd; border-radius: 4px; width: 100%; box-sizing: border-box; font-size: 15px; min-height: 44px;')
+
+      div.form-group
+        label(style='font-weight: bold; margin-bottom: 8px; display: block;') Tên khách hàng
+        input.form-control(name='customerName', type='text', placeholder='Nhập tên khách hàng', value='TONG PHAN KIM THACH', style='padding: 12px 15px; border: 1px solid #ddd; border-radius: 4px; width: 100%; box-sizing: border-box; font-size: 15px; min-height: 44px;')
+
+      button.btn.btn-default(type='submit', style='margin-top: 20px; padding: 12px 30px; background: #6c757d; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px;')
+        | Thanh toán Redirect

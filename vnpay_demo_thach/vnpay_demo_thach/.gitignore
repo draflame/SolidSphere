@@ -1,0 +1,8 @@
+node_modules/
+npm-debug.log
+.DS_Store
+*.log
+
+# Firebase service account (contains sensitive credentials)
+config/firebase-service-account.json
+

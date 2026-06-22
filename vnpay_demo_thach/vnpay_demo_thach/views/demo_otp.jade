@@ -1,0 +1,64 @@
+extends layout
+
+block content
+  div.row(style='margin-top: 30px;')
+    div.col-md-6.col-md-offset-3
+      div.panel.panel-default(style='border: 2px solid #1a73e8;')
+        div.panel-heading(style='background: linear-gradient(135deg, #1a73e8 0%, #4285f4 100%); color: white;')
+          h3.panel-title(style='margin: 0;')
+            | 🔐 Xác thực OTP
+        div.panel-body(style='padding: 30px;')
+          if error
+            div.alert.alert-danger
+              strong Lỗi: 
+              =error
+
+          div.row
+            div.col-md-12
+              h4(style='color: #333; margin-bottom: 20px;') Thông tin giao dịch
+              table.table.table-bordered
+                tr
+                  td(style='font-weight: bold;') Mã đơn hàng:
+                  td=orderId
+                tr
+                  td(style='font-weight: bold;') Số tiền:
+                  td(style='color: #d32f2f; font-weight: bold; font-size: 18px;')
+                    | #{parseInt(amount).toLocaleString('vi-VN')} VND
+                tr
+                  td(style='font-weight: bold;') Ngân hàng:
+                  td=account.bankName
+                tr
+                  td(style='font-weight: bold;') Số tài khoản:
+                  td=account.accountNumber
+                tr
+                  td(style='font-weight: bold;') Chủ tài khoản:
+                  td=account.accountName
+
+          hr
+
+          div.row
+            div.col-md-12
+              form(action='/demo/verify_otp', method='POST')
+                input(type='hidden', name='orderId', value=orderId)
+                input(type='hidden', name='returnUrl', value=returnUrl)
+                
+                div.form-group
+                  label(for='otp', style='font-size: 16px; font-weight: bold;') Nhập mã OTP:
+                  input.form-control#otp(name='otp', type='text', placeholder='Nhập 6 chữ số', maxlength='6', required, style='font-size: 24px; text-align: center; letter-spacing: 5px; padding: 15px;', autocomplete='off')
+                  small.text-muted Mã OTP đã được gửi đến số điện thoại đăng ký của bạn
+
+                div.alert.alert-warning
+                  strong Demo Mode: 
+                  | OTP mặc định là 
+                  code(style='font-size: 18px; padding: 5px 10px; background: #f0f0f0;') 123456
+
+                button.btn.btn-success.btn-block(type='submit', style='margin-top: 20px; padding: 15px; font-size: 18px; font-weight: bold;')
+                  | Xác nhận thanh toán
+
+                a.btn.btn-default.btn-block(href='/demo/payment?orderId=' + orderId, style='margin-top: 10px;')
+                  | Hủy
+
+          div.alert.alert-info(style='margin-top: 20px;')
+            strong Lưu ý: 
+            | Mã OTP có hiệu lực trong 5 phút. Vui lòng không chia sẻ mã OTP với bất kỳ ai.
+

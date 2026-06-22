@@ -1,0 +1,8 @@
+{
+  "vnp_TmnCode": "DEMO123",
+  "vnp_HashSecret": "DEMO_SECRET_KEY_FOR_TESTING",
+  "vnp_Url": "http://localhost:8889/demo/payment",
+  "vnp_ReturnUrl": "http://localhost:8889/demo/vnpay_return",
+  "port": 8889
+}
+
